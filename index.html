@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoes Deutschland-Quiz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Ein buntes Lernquiz zu den 16 deutschen Bundesländern und ihren Landeshauptstädten. Man beantwortet Multiple-Choice-Fragen in Runden zu 10 Fragen, bekommt sofort eine Erklärung, sammelt Sterne und schaltet drei Level frei. Sieht aus wie ein kleines Handyspiel mit Fortschrittsbalken und fliegenden Sternen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--c1:#7c5cff;--c2:#22c1c3;--card:#fff;--ink:#25224a;--mut:#6b6a8a;--good:#1fa971;--goodbg:#dcf7ea;--bad:#e5484d;--badbg:#fde4e4;--star:#ffb400;--line:#e3e1f5;--acc:#6c4cff}
+@media (prefers-color-scheme:dark){:root{--c1:#2b2470;--c2:#0e5a5c;--card:#1f1d3d;--ink:#f1f0ff;--mut:#b3b1d6;--goodbg:#123c2c;--badbg:#4a1c24;--line:#38356b;--acc:#9a85ff}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;font-weight:600;color:var(--ink);background:linear-gradient(160deg,var(--c1),var(--c2)) fixed;-webkit-tap-highlight-color:transparent}
+button,a{font-family:inherit}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="turtle">
+ <ellipse cx="60" cy="73" rx="40" ry="4" fill="rgba(0,0,0,.16)"/>
+ <ellipse cx="34" cy="64" rx="10" ry="9" fill="#7cc98a"/><ellipse cx="80" cy="64" rx="10" ry="9" fill="#7cc98a"/>
+ <path d="M24 54 L6 60 L24 62Z" fill="#7cc98a"/>
+ <circle cx="104" cy="44" r="14" fill="#8fd694"/>
+ <ellipse cx="58" cy="62" rx="43" ry="6" fill="#ecd9a0"/>
+ <path d="M16 62 Q16 14 58 14 Q100 14 100 62 Z" fill="#2fb67c"/>
+ <polygon points="45,30 71,30 78,47 58,58 38,47" fill="#45cf94" stroke="#1f8f5f" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M45 30 L35 22 M71 30 L81 22 M78 47 L92 52 M38 47 L24 52 M58 58 V62" stroke="#1f8f5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+ <circle cx="108" cy="41" r="2.8" fill="#25224a"/><circle cx="109" cy="40" r="1" fill="#fff"/>
+ <circle cx="103" cy="49" r="3" fill="#ff9aa8" opacity=".7"/>
+ <path d="M108 49 q4 3.5 8 0" stroke="#25224a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+</g></defs></svg>
+<main>
+
+<section id="home">
+<style>
+.hero{text-align:center;color:#fff;padding:18px 6px 10px}
+.hero h1{font-size:2.3rem;font-weight:900;margin:4px 0 6px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.hero p{margin:0 auto 14px;max-width:360px;font-size:1.05rem;opacity:.95}
+.hturtle,.rturtle{display:block;margin:0 auto;animation:bob 3s ease-in-out infinite;overflow:visible}
+.hturtle{width:170px;height:110px}
+.rturtle{width:140px;height:90px}
+.rturtle.jump{animation:jump .7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes jump{50%{transform:translateY(-16px) rotate(-5deg)}}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:1.05rem}
+.lv{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 0 rgba(0,0,0,.14);cursor:pointer;transition:transform .12s}
+.lv:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.lv:disabled{opacity:.62;cursor:not-allowed}
+.lv .ic{font-size:2.2rem;width:58px;height:58px;border-radius:18px;background:var(--line);display:grid;place-items:center;flex:none}
+.lv .nm{font-weight:900;font-size:1.15rem}
+.lv .ds{color:var(--mut);font-size:.95rem}
+.lv .tag{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:800;color:var(--acc);background:var(--line);border-radius:99px;padding:2px 10px}
+.lv .st{margin-left:auto;font-size:1.3rem;letter-spacing:2px;white-space:nowrap;color:var(--star)}
+.rst{display:block;margin:22px auto 0;padding:8px 16px;font-size:.85rem;font-weight:800;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:99px;cursor:pointer;opacity:.8}
+.rst.sure{background:var(--bad);border-color:var(--bad);opacity:1}
+.rules{color:#fff;text-align:center;font-size:.92rem;opacity:.9;margin-top:18px}
+</style>
+<div class="hero">
+  <svg class="hturtle" viewBox="0 0 124 80" aria-hidden="true"><use href="#turtle"/></svg>
+  <h1>Hallo Zoe!</h1>
+  <p>Wie gut kennst du Deutschland? Such dir ein Level aus und sammle Sterne.</p>
+  <div class="pill">⭐ <span id="total">0</span> Sterne gesammelt</div>
+</div>
+<div id="levels"></div>
+<p class="rules">Eine Runde hat 10 Fragen.<br>5 richtig = ⭐ · 7 richtig = ⭐⭐ · 9 richtig = ⭐⭐⭐</p>
+<button class="rst" id="reset">Spielstand zurücksetzen</button>
+</section>
+
+<section id="quiz" hidden>
+<style>
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ghost{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.2rem;font-weight:900;cursor:pointer;flex:none}
+.bar{flex:1;height:16px;background:rgba(255,255,255,.28);border-radius:99px;position:relative}
+.tw{position:absolute;bottom:-3px;left:6%;width:46px;height:30px;transform:translateX(-50%);transition:left .4s ease;pointer-events:none}
+.tw svg{width:100%;height:100%;overflow:visible}
+.tw.hop svg{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-14px) rotate(-8deg)}}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd84d,#ffb400);border-radius:99px;transition:width .4s ease}
+.qcard{background:var(--card);border-radius:26px;padding:20px 18px 22px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.qno{color:var(--mut);font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.qcard h2{font-size:1.45rem;line-height:1.3;margin:6px 0 16px;font-weight:900}
+.opts{display:grid;gap:10px}
+.opt{min-height:58px;padding:12px 16px;font-size:1.12rem;font-weight:800;text-align:left;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;cursor:pointer;transition:transform .1s,border-color .15s}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt:disabled{cursor:default}
+.opt.good{background:var(--goodbg);border-color:var(--good);animation:pop .4s}
+.opt.bad{background:var(--badbg);border-color:var(--bad);animation:shake .4s}
+.opt.dim{opacity:.55}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-size:1.02rem;line-height:1.45}
+.fb.good{background:var(--goodbg);border-left:6px solid var(--good)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+.tip{display:block;margin-top:6px;color:var(--mut);font-weight:600}
+.big{display:block;width:100%;margin-top:16px;padding:15px;font-size:1.15rem;font-weight:900;color:#fff;background:var(--acc);border:0;border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer;text-align:center;text-decoration:none}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.big.alt{background:var(--card);color:var(--acc);border:3px solid var(--acc);box-shadow:none}
+.fly,.conf{position:fixed;z-index:50;pointer-events:none}
+.fly{font-size:22px;animation:fly 1s ease-in both}
+@keyframes fly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+</style>
+<div class="top">
+  <button id="quit" class="ghost" aria-label="Zurück zur Startseite">✕</button>
+  <div class="bar"><i id="barfill"></i><span class="tw" id="tw" aria-hidden="true"><svg viewBox="0 0 124 80"><use href="#turtle"/></svg></span></div>
+  <div class="pill">⭐ <span id="roundscore">0</span></div>
+</div>
+<div class="qcard">
+  <div class="qno" id="qno"></div>
+  <h2 id="qtext"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb" role="status" aria-live="polite" hidden></div>
+  <button class="big" id="next" hidden>Weiter ➜</button>
+</div>
+</section>
+
+<section id="result" hidden>
+<style>
+.rcard{background:var(--card);border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.rcard .em{font-size:3.4rem}
+.rcard h2{font-size:1.6rem;font-weight:900;margin:6px 0}
+.rstars{font-size:2.6rem;letter-spacing:6px;color:var(--star);margin:6px 0}
+.rscore{font-size:1.2rem;font-weight:800}
+.sentnote{margin-top:6px;color:var(--good);font-weight:800;font-size:.95rem}
+.unlock{display:inline-block;margin-top:12px;background:var(--goodbg);border:2px solid var(--good);border-radius:14px;padding:8px 14px;font-weight:800}
+.again{text-align:left;margin-top:20px;background:var(--line);border-radius:16px;padding:12px 16px}
+.again h3{margin:0 0 6px;font-size:1rem}
+.again ul{margin:0;padding-left:20px}
+.again li{margin:3px 0}
+.conf{top:-30px;font-size:26px;animation:drop 2.6s linear both}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+<div class="rcard">
+  <svg class="rturtle" id="rturtle" viewBox="0 0 124 80" aria-hidden="true"><use href="#turtle"/></svg>
+  <div class="em" id="rem"></div>
+  <h2 id="rtitle"></h2>
+  <div class="rstars" id="rstars"></div>
+  <div class="rscore" id="rscore"></div>
+  <div class="sentnote" id="sentnote" hidden>✓ Ergebnis gesendet</div>
+  <div id="runlock" hidden></div>
+  <div class="again" id="again" hidden><h3>Das üben wir noch mal:</h3><ul id="againlist"></ul></div>
+  <a class="big" id="send" href="#" target="_blank" rel="noopener" hidden>📨 Ergebnis senden</a>
+  <button class="big alt" id="replay">Nochmal spielen</button>
+  <button class="big alt" id="tohome">Zur Startseite</button>
+</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---- Einstellungen: Rückmeldung an das Google-Skript (reportUrl leer = Knopf bleibt unsichtbar) ---- */
+var CONFIG={reportUrl:"https://script.google.com/macros/s/AKfycbwivu7xJumsmGb_ls3joGB8WcW2LU7FdO2gQEzzca5OgImtj-WylHTGKVcBqetiW2g7/exec",token:"zoe-b5e3b5d5peky"};
+
+/* ---- Inhalte: hier lassen sich Länder, Städte und Merksätze ändern ---- */
+var LAENDER=[
+ {n:"Baden-Württemberg",c:"Stuttgart",t:"Stuttgart ist bekannt für die Autos von Mercedes-Benz und Porsche."},
+ {n:"Bayern",c:"München",t:"Bayern ist das flächengrößte Bundesland."},
+ {n:"Berlin",c:"Berlin",t:"Berlin ist auch die Hauptstadt von ganz Deutschland. Dort steht das Brandenburger Tor."},
+ {n:"Brandenburg",c:"Potsdam",t:"Brandenburg umgibt Berlin. In Potsdam steht das Schloss Sanssouci."},
+ {n:"Bremen",c:"Bremen",t:"Bremen ist das kleinste Bundesland. Dazu gehört auch die Stadt Bremerhaven."},
+ {n:"Hamburg",c:"Hamburg",t:"Hamburg hat einen riesigen Hafen und ist die zweitgrößte Stadt Deutschlands."},
+ {n:"Hessen",c:"Wiesbaden",t:"Nicht Frankfurt! Frankfurt ist zwar sehr bekannt, aber die Hauptstadt ist Wiesbaden."},
+ {n:"Mecklenburg-Vorpommern",c:"Schwerin",t:"Das Schloss von Schwerin steht auf einer Insel im See. Das Bundesland liegt an der Ostsee."},
+ {n:"Niedersachsen",c:"Hannover",t:"Hannover ist für seine großen Messen bekannt."},
+ {n:"Nordrhein-Westfalen",c:"Düsseldorf",t:"Nicht Köln! Köln ist größer, aber die Hauptstadt ist Düsseldorf."},
+ {n:"Rheinland-Pfalz",c:"Mainz",t:"Mainz liegt am Rhein. Dort lebte Johannes Gutenberg, der Erfinder des Buchdrucks."},
+ {n:"Saarland",c:"Saarbrücken",t:"Das Saarland ist das kleinste Flächenland und grenzt an Frankreich und Luxemburg."},
+ {n:"Sachsen",c:"Dresden",t:"Dresden liegt an der Elbe. Berühmt ist die Frauenkirche."},
+ {n:"Sachsen-Anhalt",c:"Magdeburg",t:"Magdeburg liegt an der Elbe. Merke: nicht Halle!"},
+ {n:"Schleswig-Holstein",c:"Kiel",t:"Kiel liegt an der Ostsee. Jedes Jahr gibt es dort die Kieler Woche, ein großes Segelfest."},
+ {n:"Thüringen",c:"Erfurt",t:"In Erfurt steht die Krämerbrücke, eine Brücke mit Häusern darauf."}
+];
+var TRAPS=[
+ {city:"Frankfurt am Main",land:"Hessen"},{city:"Köln",land:"Nordrhein-Westfalen"},{city:"Nürnberg",land:"Bayern"},
+ {city:"Karlsruhe",land:"Baden-Württemberg"},{city:"Leipzig",land:"Sachsen"},{city:"Lübeck",land:"Schleswig-Holstein"},
+ {city:"Braunschweig",land:"Niedersachsen"},{city:"Rostock",land:"Mecklenburg-Vorpommern"},{city:"Koblenz",land:"Rheinland-Pfalz"},
+ {city:"Jena",land:"Thüringen"},{city:"Halle (Saale)",land:"Sachsen-Anhalt"},{city:"Cottbus",land:"Brandenburg"}
+];
+var STAAT=["Berlin","Bremen","Hamburg"];
+var LEVELS={
+ 1:{name:"Level 1",ds:"Land → Hauptstadt",ic:"🗺️",tag:"Gut zum Starten"},
+ 2:{name:"Level 2",ds:"Hauptstadt → Land",ic:"🏙️",tag:""},
+ 3:{name:"Level 3",ds:"Alles gemischt",ic:"🎲",tag:"Profi-Runde"}
+};
+var PER_ROUND=10;
+
+/* ---- Speicher (nur auf diesem Gerät) ---- */
+var KEY="zoe-quiz-v1";
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.best)return r}catch(e){}return{total:0,best:{1:0,2:0,3:0},rounds:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+/* ---- Helfer ---- */
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function byName(n){return LAENDER.filter(function(l){return l.n===n})[0]}
+function byCap(c){return LAENDER.filter(function(l){return l.c===c})[0]}
+function isStaat(l){return STAAT.indexOf(l.n)>-1}
+function von(l){return l.n==="Saarland"?"vom Saarland":"von "+l.n}
+function capS(l){return isStaat(l)?l.c+" ist ein Stadtstaat: Stadt und Land sind dasselbe.":l.c+" ist die Hauptstadt "+von(l)+"."}
+function reduced(){return window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches}
+function show(id){["home","quiz","result"].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+function starsFor(n){return n>=9?3:n>=7?2:n>=5?1:0}
+function starStr(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+
+/* ---- Fragen bauen ---- */
+function makeQ(land,dir){
+ var d,trap;
+ if(dir==="LC"){
+  d=[];
+  trap=TRAPS.filter(function(t){return t.land===land.n})[0];
+  if(trap&&Math.random()<0.6)d.push(trap.city);
+  shuffle(LAENDER.filter(function(x){return x!==land})).forEach(function(x){if(d.length<3)d.push(x.c)});
+  return{land:land,dir:dir,prompt:"Was ist die Hauptstadt <b>"+von(land)+"</b>?",answer:land.c,opts:shuffle([land.c].concat(d))};
+ }
+ d=shuffle(LAENDER.filter(function(x){return x!==land})).slice(0,3).map(function(x){return x.n});
+ return{land:land,dir:dir,prompt:"<b>"+land.c+"</b> ist die Hauptstadt von …?",answer:land.n,opts:shuffle([land.n].concat(d))};
+}
+function explain(q,ch){
+ var L=q.land,pre,o,t;
+ if(ch===q.answer)return "<b>Richtig!</b> "+capS(L)+'<span class="tip">'+L.t+"</span>";
+ if(q.dir==="LC"){
+  o=byCap(ch);
+  if(o){pre="Du hast "+ch+" gewählt. "+capS(o)}
+  else{t=TRAPS.filter(function(x){return x.city===ch})[0];pre="Du hast "+ch+" gewählt. "+ch+" liegt in "+t.land+", ist aber nicht die Hauptstadt."}
+ }else{
+  o=byName(ch);pre="Du hast "+ch+" gewählt. "+capS(o);
+ }
+ return "<b>Nicht ganz.</b> "+pre+"<br>Richtig ist: "+capS(L)+'<span class="tip">'+L.t+"</span>";
+}
+
+/* ---- Startseite ---- */
+function unlocked(l){return true}
+function renderHome(){
+ $("total").textContent=S.total;
+ var box=$("levels");box.innerHTML="";
+ [1,2,3].forEach(function(l){
+  var b=document.createElement("button");b.className="lv";
+  var ok=unlocked(l);b.disabled=!ok;
+  b.innerHTML='<span class="ic" aria-hidden="true">'+(ok?LEVELS[l].ic:"🔒")+'</span><span><div class="nm">'+LEVELS[l].name+'</div><div class="ds">'+LEVELS[l].ds+'</div>'+(LEVELS[l].tag?'<span class="tag">'+LEVELS[l].tag+'</span>':'')+'</span><span class="st" aria-label="'+S.best[l]+' von 3 Sternen">'+starStr(S.best[l])+"</span>";
+  if(ok)b.addEventListener("click",function(){start(l)});
+  box.appendChild(b);
+ });
+}
+
+/* ---- Runde ---- */
+var R=null;
+function start(level){
+ var dirs=function(){return level===1?"LC":level===2?"CL":(Math.random()<0.5?"LC":"CL")};
+ R={level:level,i:0,right:0,wrong:[],locked:false,
+    qs:shuffle(LAENDER).slice(0,PER_ROUND).map(function(l){return makeQ(l,dirs())})};
+ $("roundscore").textContent="0";
+ show("quiz");showQ();
+}
+function showQ(){
+ var q=R.qs[R.i];R.locked=false;
+ setBar(R.i/PER_ROUND*100);
+ $("qno").textContent="Frage "+(R.i+1)+" von "+PER_ROUND;
+ $("qtext").innerHTML=q.prompt;
+ $("fb").hidden=true;$("next").hidden=true;
+ var box=$("opts");box.innerHTML="";
+ q.opts.forEach(function(o){
+  var b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.addEventListener("click",function(){pick(b,o)});
+  box.appendChild(b);
+ });
+}
+function setBar(p){$("barfill").style.width=p+"%";$("tw").style.left=Math.min(94,Math.max(6,p))+"%"}
+function pick(btn,val){
+ if(R.locked)return;R.locked=true;
+ var q=R.qs[R.i],ok=(val===q.answer);
+ Array.prototype.forEach.call($("opts").children,function(b){
+  b.disabled=true;
+  if(b.textContent===q.answer)b.classList.add("good");
+  else if(b===btn)b.classList.add("bad");
+  else b.classList.add("dim");
+ });
+ if(ok){R.right++;$("roundscore").textContent=R.right;fly(btn)}else{R.wrong.push(q)}
+ var fb=$("fb");fb.className="fb "+(ok?"good":"bad");fb.innerHTML=explain(q,val);fb.hidden=false;
+ setBar((R.i+1)/PER_ROUND*100);
+ if(ok){var tw=$("tw");tw.classList.remove("hop");void tw.offsetWidth;tw.classList.add("hop")}
+ var n=$("next");n.textContent=(R.i===PER_ROUND-1)?"Ergebnis ansehen 🎉":"Weiter ➜";n.hidden=false;
+ try{n.scrollIntoView({block:"nearest",behavior:reduced()?"auto":"smooth"})}catch(e){}
+}
+function fly(from){
+ if(reduced())return;
+ var a=from.getBoundingClientRect(),b=$("roundscore").getBoundingClientRect();
+ for(var k=0;k<5;k++){
+  var s=document.createElement("span");s.className="fly";s.textContent="⭐";
+  s.style.left=(a.left+a.width/2+(Math.random()*70-35))+"px";
+  s.style.top=(a.top+a.height/2)+"px";
+  s.style.setProperty("--dx",(b.left-a.left-a.width/2)+"px");
+  s.style.setProperty("--dy",(b.top-a.top-a.height/2)+"px");
+  s.style.animationDelay=(k*70)+"ms";
+  document.body.appendChild(s);
+  (function(el){setTimeout(function(){el.remove()},1500)})(s);
+ }
+}
+function confetti(){
+ if(reduced())return;
+ var em=["🎉","⭐","✨","🎈"];
+ for(var k=0;k<26;k++){
+  var s=document.createElement("span");s.className="conf";s.textContent=em[k%em.length];
+  s.style.left=(Math.random()*95)+"vw";s.style.animationDelay=(Math.random()*1.2)+"s";
+  document.body.appendChild(s);
+  (function(el){setTimeout(function(){el.remove()},4200)})(s);
+ }
+}
+
+/* ---- Ergebnis ---- */
+function finish(){
+ var stars=starsFor(R.right),prev=S.best[R.level];
+ S.total+=R.right;
+ if(stars>S.best[R.level])S.best[R.level]=stars;
+ S.rounds.push({d:new Date().toISOString(),l:R.level,s:R.right});
+ S.rounds=S.rounds.slice(-50);save();
+ var msg=[["💪","Nicht aufgeben, Zoe!"],["👍","Gut gemacht, Zoe!"],["😃","Super, Zoe!"],["🏆","Meisterhaft, Zoe!"]][stars];
+ $("rem").textContent=msg[0];$("rtitle").textContent=msg[1];
+ $("rturtle").classList.toggle("jump",stars===3);
+ $("rstars").textContent=starStr(stars);
+ $("rscore").textContent=R.right+" von "+PER_ROUND+" richtig";
+ var u=$("runlock");
+ if(stars>prev&&prev>0){u.className="unlock";u.textContent="🆕 Neuer Rekord in diesem Level!";u.hidden=false}
+ else{u.hidden=true}
+ var list=$("againlist");list.innerHTML="";
+ R.wrong.forEach(function(q){var li=document.createElement("li");li.textContent=q.land.n+" → "+q.land.c;list.appendChild(li)});
+ $("again").hidden=R.wrong.length===0;
+ var a=$("send"),note=$("sentnote");
+ a.hidden=true;note.hidden=true;
+ if(CONFIG.reportUrl){
+  var url=CONFIG.reportUrl+(CONFIG.reportUrl.indexOf("?")>-1?"&":"?")+"t="+encodeURIComponent(CONFIG.token)+"&level="+encodeURIComponent(LEVELS[R.level].name)+"&punkte="+R.right+"&von="+PER_ROUND;
+  a.href=url;
+  /* Automatisch senden. Wenn die Umgebung das blockiert, bleibt der Knopf als Notlösung. */
+  try{fetch(url,{mode:"no-cors",cache:"no-store"}).then(function(){note.hidden=false}).catch(function(){a.hidden=false})}
+  catch(e){a.hidden=false}
+ }
+ show("result");
+ if(stars===3)confetti();
+}
+
+/* ---- Knöpfe ---- */
+$("next").addEventListener("click",function(){
+ if(R.i<PER_ROUND-1){R.i++;showQ();window.scrollTo(0,0)}else{finish()}
+});
+$("quit").addEventListener("click",function(){renderHome();show("home")});
+$("replay").addEventListener("click",function(){start(R.level)});
+$("tohome").addEventListener("click",function(){renderHome();show("home")});
+
+var rstTimer=null;
+$("reset").addEventListener("click",function(){
+ var b=$("reset");
+ if(!b.classList.contains("sure")){
+  b.classList.add("sure");b.textContent="Wirklich alles löschen? Nochmal tippen";
+  rstTimer=setTimeout(function(){b.classList.remove("sure");b.textContent="Spielstand zurücksetzen"},4000);
+ }else{
+  clearTimeout(rstTimer);b.classList.remove("sure");b.textContent="Spielstand zurücksetzen";
+  S={total:0,best:{1:0,2:0,3:0},rounds:[]};save();renderHome();
+ }
+});
+
+renderHome();
+})();
+</script>
+</body>
+</html>
